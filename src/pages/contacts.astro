@@ -1,0 +1,6 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Actions from '../components/Actions.astro';
+import {clinic,tel} from '../data/site';
+---
+<Layout title="Контакты и график работы клиники в Назрани" description="Адрес клиники «Здоровье+», телефон, часы работы и маршрут. Запись по телефону или через WhatsApp."><h1>Контакты</h1><div class="cards"><article><h2 class="small">Адрес</h2><p>{clinic.city}, {clinic.address}<br/>{clinic.landmark}</p><a href={clinic.map}>Открыть карту</a></article><article><h2 class="small">Режим работы</h2>{clinic.hours.map(line=><p>{line}</p>)}</article><article><h2 class="small">Регистратура</h2><p><a href={tel}>{clinic.phone}</a></p><a href={'mailto:'+clinic.email}>{clinic.email}</a></article></div><Actions/></Layout>

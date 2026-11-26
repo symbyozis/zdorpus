@@ -1,0 +1,5 @@
+---
+import {chat, tel} from '../data/site';
+const { message='Здравствуйте! Хочу записаться на приём.', label='Записаться в WhatsApp' } = Astro.props;
+---
+<div class="actions"><a class="button" href={chat(message)}>{label}</a><a class="secondary" href={tel}>Позвонить</a></div>

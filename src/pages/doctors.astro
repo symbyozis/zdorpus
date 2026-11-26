@@ -1,0 +1,5 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {clinic,chat,path} from '../data/site';
+---
+<Layout title="Врачи клиники в Назрани" description="Врачи клиники «Здоровье+», их специализации и запись на приём."><h1>Наши врачи</h1><div class="cards">{clinic.doctors.map(d=><article>{d.image && <img class="portrait" loading="lazy" src={path('images/'+d.image)} alt={d.name}/>}<p class="eyebrow">{d.role}</p><h2 class="small">{d.name}</h2><p>{d.description}</p><a href={chat('Здравствуйте! Интересует запись к специалисту: '+d.name+'.')}>Уточнить расписание</a></article>)}</div></Layout>

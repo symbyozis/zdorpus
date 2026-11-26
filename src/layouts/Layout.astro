@@ -1,0 +1,20 @@
+---
+import { clinic, path, routes, tel } from '../data/site';
+import './style.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = routes.slice(1, 6);
+const schema = { '@context':'https://schema.org', '@type':'MedicalClinic', name:clinic.name, url:new URL(path(), Astro.site).href, telephone:clinic.phone, address:{'@type':'PostalAddress',addressCountry:'RU',addressLocality:clinic.city,streetAddress:clinic.address},hasMap:clinic.map };
+---
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title} | {clinic.name}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+<meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><meta property="og:locale" content="ru_RU"/>
+<link rel="icon" href={path('logo.svg')}/><script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g,'\\u003c')}/></head>
+<body><a class="skip" href="#main">Перейти к содержанию</a>
+<header><div class="wrap head"><a class="brand" href={path()}><img src={path('logo.svg')} width="40" height="40" alt=""/>{clinic.name}</a>
+<nav aria-label="Разделы сайта">{nav.map(([slug,label])=><a href={path(slug)} aria-current={Astro.url.pathname === path(slug) ? 'page' : undefined}>{label}</a>)}</nav>
+<a class="phone" href={tel}>{clinic.phone}</a></div></header>
+<main class="wrap" id="main"><slot/></main>
+<footer><div class="wrap foot"><div><strong>Клиника «{clinic.name}»</strong><p>{clinic.city}, {clinic.address}<br/>{clinic.landmark}</p></div><div>{clinic.hours.map(line=><div>{line}</div>)}</div><a href={tel}>{clinic.phone}</a></div></footer></body></html>

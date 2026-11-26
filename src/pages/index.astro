@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Actions from '../components/Actions.astro';
+import Services from '../components/Services.astro';
+import {clinic,path} from '../data/site';
+---
+<Layout title="Медицинская клиника в Назрани" description="Клиника «Здоровье+» в Назрани. Приём врачей, УЗИ, ЭКГ, анализы и выезд на дом. Контакты и запись.">
+<section class="hero"><div><p class="eyebrow">Назрань · Частная клиника</p><h1>Приём врачей<br/>и диагностика</h1><p class="lead">УЗИ, ЭКГ и лабораторные анализы в клинике «{clinic.name}». Для пациентов, которым удобнее остаться дома, доступен выезд врача.</p><Actions/></div><img class="hero-photo" src={path('images/image-2.png')} alt="" width="626" height="417"/></section>
+<section><div class="title-row"><h2>Услуги клиники</h2><a href={path('services/')}>Все услуги</a></div><Services limit={3}/></section>
+<section class="strip"><div><h2>Как нас найти</h2><p>{clinic.city}, {clinic.address}<br/>{clinic.landmark}</p></div><a href={path('contacts/')}>Контакты и график</a></section>
+</Layout>

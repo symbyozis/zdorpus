@@ -1,0 +1,5 @@
+---
+import {clinic, path, chat} from '../data/site';
+const {limit=clinic.services.length}=Astro.props;
+---
+<div class="cards">{clinic.services.slice(0,limit).map(s=><article><img class="icon" width="42" height="42" src={path('images/'+s.icon)} alt=""/><h3>{s.name}</h3><p>{s.text}</p><a href={s.page ? path(s.page) : chat('Здравствуйте! Интересует услуга «'+s.name+'».')}>{s.page ? 'Подробнее' : 'Уточнить и записаться'}<span class="sr"> — {s.name}</span></a></article>)}</div>

@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Actions from '../components/Actions.astro';
+import {clinic} from '../data/site';
+const doctor = clinic.doctors.find(d=>d.id==='uzi');
+---
+<Layout title="УЗИ в Назрани для взрослых и детей" description="УЗИ сердца, головного мозга и тазобедренных суставов детям в клинике «Здоровье+». Запись на исследование и выезд на дом."><h1>УЗИ в Назрани</h1><p class="lead">Выберите исследование и согласуйте время с администратором. Можно уточнить возможность УЗИ на дому.</p><Actions message="Здравствуйте! Хочу записаться на УЗИ."/>
+<section><h2>Исследования</h2><dl class="rows">{clinic.ultrasound.map(s=><div><dt>{s.name}</dt><dd>{s.price == null ? 'Стоимость по запросу' : s.price+' ₽'}</dd></div>)}</dl></section>
+{doctor && <section class="strip"><div><p class="eyebrow">{doctor.role}</p><h2>{doctor.name}</h2><p>{doctor.description}</p><p>Часы приёма {doctor.schedule}. День визита уточните при записи.</p></div></section>}</Layout>

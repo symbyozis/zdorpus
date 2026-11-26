@@ -1,37 +1,8 @@
 {
   "name": "medex-webapp",
-  "version": "0.1.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
-  },
-  "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^7.3.6",
-    "@mui/material": "^7.3.6",
-    "@types/node": "^25.1.0",
-    "@types/react": "^19.2.10",
-    "@types/react-dom": "^19.2.3",
-    "eslint": "^9.39.2",
-    "eslint-config-next": "^16.1.6",
-    "firebase": "^12.9.0",
-    "next": "^16.1.6",
-    "react": "^19.2.4",
-    "react-dadata": "^2.28.0-beta.0",
-    "react-dom": "^19.2.4",
-    "react-imask": "^7.6.1",
-    "react-slick": "^0.31.0",
-    "slick-carousel": "^1.8.1",
-    "typescript": "^5.9.3"
-  },
-  "devDependencies": {
-    "@types/react-slick": "^0.23.13",
-    "autoprefixer": "^10.4.23",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^3.4.19"
-  }
+  "type": "module",
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "engines": { "node": ">=22.12.0" },
+  "dependencies": { "astro": "6.4.8" }
 }
