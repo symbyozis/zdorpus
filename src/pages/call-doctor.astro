@@ -1,8 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Actions from '../components/Actions.astro';
-import {path} from '../data/site';
+import CallDoctor from '../original/call-doctor';
 ---
 <Layout title="Вызов врача на дом в Назрани" description="Запись на выезд врача или УЗИ на дому в Назрани. Уточните возможность выезда, стоимость и время визита.">
-<section class="hero"><div><p class="eyebrow">Выездная служба · Назрань</p><h1>Врач на дом</h1><p class="lead">Если вам или близкому трудно приехать в клинику, согласуйте осмотр дома. Можно также запросить выезд врача УЗИ.</p><Actions label="Согласовать выезд" message="Здравствуйте! Хочу согласовать выезд врача на дом."/></div><img class="hero-photo" src={path('images/image.png')} width="300" height="300" alt=""/></section>
-<section class="reading"><h2>Как заказать выезд</h2><ol><li>Напишите в WhatsApp или позвоните в клинику.</li><li>Сообщите населённый пункт и какого специалиста хотите вызвать.</li><li>Администратор уточнит адрес, возможность выезда, стоимость и время визита.</li></ol><h2>Вопросы о выезде</h2><details><summary>Сколько стоит вызов?</summary><p>Администратор уточнит стоимость для вашего адреса и выбранной услуги до подтверждения записи.</p></details><details><summary>Можно ли сделать УЗИ дома?</summary><p>Да, врач выезжает с переносным аппаратом. При записи назовите исследование, чтобы уточнить возможность его проведения на дому.</p></details></section></Layout>
+<CallDoctor client:load/>
+</Layout>
