@@ -1,31 +1,9 @@
 import {path} from '@/data/site';
 import React from 'react';
-import Slider, { type SliderInstance } from "../../Slider";
 
 import Doctor, { type IDoctor } from "../../Cards/Doctor";
 
 export const CarouselDoctors: React.FC = () => {
-    const settings = {
-        dots: false,
-        infinite: true,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        arrows: true,
-        speed: 400,
-        autoplay: false,
-        responsive: [
-            {
-                breakpoint: 600,
-                settings: {
-                    slidesToShow: 1,
-                    slidesToScroll: 1,
-                    arrows: false,
-                    dots: true
-                }
-            }
-        ],
-    };
-
     const slides: IDoctor[] = [
         {
             id: 1,
@@ -53,11 +31,11 @@ export const CarouselDoctors: React.FC = () => {
         }
     ]
     return (
-        <Slider {...settings}>
+        <div className="doctor-list" aria-label="Врачи" tabIndex={0}>
             {slides.map(slide => (
-                <Doctor key={slide.id} {...slide} />
+                <div key={slide.id}><Doctor {...slide} /></div>
             ))}
-        </Slider>
+        </div>
     );
 }
 
