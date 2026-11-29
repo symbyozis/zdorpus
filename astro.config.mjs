@@ -4,7 +4,7 @@ import { existsSync } from 'node:fs';
 import contact from './api/contact.mjs';
 import news from './api/news.mjs';
 
-const pages = new URL(process.env.PAGES_URL || 'https://symbyozis.github.io/medex-webapp/');
+const pages = new URL(process.env.PAGES_URL || 'https://zdorplus.ru');
 function mountClinicApi(server) {
   if (existsSync('.env.local')) process.loadEnvFile('.env.local');
   const routes = new Map([['contact', contact], ['news', news]]);
