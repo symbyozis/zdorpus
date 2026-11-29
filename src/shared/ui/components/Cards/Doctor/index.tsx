@@ -1,10 +1,9 @@
 import {path} from '@/data/site';
 import React from 'react';
-import { Box, Button, Typography, Grid } from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 
 export interface IDoctor {
-    id: number,
-    image: string,
+    image?: string,
     name: string,
     position: string,
     description?: string,
@@ -14,33 +13,49 @@ export interface IDoctor {
 
 const Doctor: React.FC<IDoctor> = (props) => {
     return (
-        <Grid container spacing={3} alignItems={"center"}>
-            <Grid size={{ md: 6 }}>
-                <Box
-                    component="img"
-                    sx={{
-                        width: '100%',
-                        borderRadius: 'var(--border-radius)'
-                    }}
-                    alt={props.name}
-                    src={props.image}
-                />
-            </Grid>
-            <Grid size={{ md: 6 }} sx={{ paddingLeft: { md: 4 } }}>
+        <Box sx={{
+            display: 'grid',
+            height: '100%',
+            gap: 3,
+            gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'repeat(2, minmax(0, 1fr))' },
+            gridTemplateRows: { xs: 'auto 1fr', md: '1fr' },
+        }}>
+            <Box sx={{ aspectRatio: '1', alignSelf: 'start' }}>
+                {props.image && (
+                    <Box
+                        component="img"
+                        sx={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            borderRadius: 'var(--border-radius)'
+                        }}
+                        alt={props.name}
+                        src={props.image}
+                    />
+                )}
+            </Box>
+            <Box sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'flex-start',
+                py: { md: 3 },
+                pl: { md: 4 },
+            }}>
                 <Typography variant="h4" sx={{ mb: 1 }}>
                     {props.name}
                 </Typography>
                 <Typography variant="h6" sx={{ color: '#8596A7' }}>
                     {props.position}
                 </Typography>
-                <Typography variant="caption" sx={{ my: 4, display: 'block ' }}>
+                <Typography variant="caption" sx={{ my: 4, flex: 1 }}>
                     {props.description}
                 </Typography>
                 <Button href={path(props.link + '/')} variant="contained">
                     Узнать больше
                 </Button>
-            </Grid>
-        </Grid>
+            </Box>
+        </Box>
     )
 }
 

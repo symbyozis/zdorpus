@@ -1,5 +1,5 @@
 import { themed } from './theme';
-import {path,chat,clinic} from '@/data/site';
+import {path} from '@/data/site';
 import React from 'react'
 import { PageLayout } from "@/shared/ui";
 import { Box, Container, Grid, Typography } from "@mui/material";
@@ -14,17 +14,14 @@ const AboutPage = () => {
           <Grid container spacing={6} alignItems="center">
             <Grid size={{ xs: 12, md: 6 }}>
               <Typography variant="h2" sx={{ fontSize: { xs: '1.75rem', md: '2.5rem' }, mb: 3 }}>
-                Клиника «Здоровье+» — 26 лет рядом с вами
+                О клинике «Здоровье+»
               </Typography>
               <Typography sx={{ mb: 2 }}>
-                Мы работаем с 1999 года. За это время тысячи пациентов из Назрани и Республики
-                Ингушетия доверили нам своё здоровье. Наш принцип не изменился: внимательный
-                врач, точная диагностика, честный разговор о здоровье.
+                Мы принимаем пациентов в Назрани с 1999 года. Клиника находится рядом с Назрановской городской больницей.
               </Typography>
               <Typography sx={{ mb: 2 }}>
                 Клиника «Здоровье+» — это многопрофильный центр, где терапевт, гинеколог и уролог
                 работают под одной крышей вместе с собственной лабораторией и кабинетом УЗИ.
-                Вам не нужно ездить в разные места: всё необходимое — здесь.
               </Typography>
               <Typography>
                 Мы принимаем ежедневно, кроме воскресенья: понедельник–пятница с 9:00 до 15:00,
@@ -34,7 +31,7 @@ const AboutPage = () => {
             <Grid size={{ xs: 12, md: 6 }}>
               <Box
                 component="img"
-                src="https://placehold.co/700x500" // TODO: фото клиники / команды
+                src={path('logo.svg')}
                 alt="Клиника Здоровье+"
                 sx={{ width: '100%', borderRadius: 'var(--border-radius)' }}
               />
@@ -43,8 +40,8 @@ const AboutPage = () => {
 
           <Grid container spacing={4} sx={{ mt: { xs: 4, md: 8 } }}>
             {[
-              { value: '26', label: 'лет на рынке' },
-              { value: '3', label: 'специализации' },
+              { value: '1999', label: 'год открытия' },
+              { value: 'УЗИ', label: 'для взрослых и детей' },
               { value: '1', label: 'собственная лаборатория' },
               { value: '6', label: 'дней в неделю' },
             ].map(item => (

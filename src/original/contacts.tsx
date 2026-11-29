@@ -1,5 +1,6 @@
+import { sendRequest } from '@/shared/lib/clinicApi';
 import { themed } from './theme';
-import {path,chat,clinic} from '@/data/site';
+import {path,clinic} from '@/data/site';
 import React, { useState } from 'react'
 import { PageLayout } from "@/shared/ui";
 import PhoneMaskInput from '@/shared/ui/components/PhoneMaskInput';
@@ -32,10 +33,25 @@ const ContactsPage = () => {
       return
     }
 
+    const submitter = (e.nativeEvent as SubmitEvent).submitter
+    if (submitter instanceof HTMLButtonElement && submitter.value === 'whatsapp') {
+      setStatus('idle')
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappText}`, '_blank', 'noopener,noreferrer')
+      return
+    }
+
     setStatus('loading')
 
-    window.location.assign(chat(decodeURIComponent(whatsappText)));
-    setStatus("idle");
+    try {
+      await sendRequest(decodeURIComponent(whatsappText));
+      setName('');
+      setPhone('');
+      setMessage('');
+      setStatus('success');
+    } catch {
+      setErrorText('Не удалось отправить заявку. Попробуйте ещё раз или позвоните в клинику.');
+      setStatus('error');
+    }
   }
 
   return (
@@ -45,7 +61,7 @@ const ContactsPage = () => {
       <Box
         sx={{
           padding: '100px 0',
-          background: `url(/images/cable-call-communication.png) no-repeat center / cover`,
+          background: `url(${path('images/cable-call-communication.png')}) no-repeat center / cover`,
         }}
       >
         <Container>
@@ -85,7 +101,7 @@ const ContactsPage = () => {
                       </ListItem>
                       <ListItem sx={{ p: '0', lineHeight: '30px', fontSize: '14px', fontWeight: '500', color: '#585858' }}>
                         <Box component="span" sx={{ width: '100px' }}>Адрес</Box>
-                        <a href={appConfig.contacts.google_map_link}>{contacts.address}</a>
+                        <a href={appConfig.contacts.google_map_link}>{clinic.city}, {clinic.address}</a>
                       </ListItem>
                       <ListItem sx={{ p: '0', lineHeight: '30px', fontSize: '14px', fontWeight: '500', color: '#585858' }}>
                         <Box component="span" sx={{ width: '100px' }}>Telegram</Box>
@@ -182,15 +198,15 @@ const ContactsPage = () => {
                       disabled={status === 'loading'}
                       startIcon={status === 'loading' ? <CircularProgress size={18} color="inherit" /> : null}
                     >
-                      {status === 'loading' ? 'Отправка...' : 'Продолжить в WhatsApp'}
+                      {status === 'loading' ? 'Отправка...' : 'Отправить'}
                     </Button>
 
                     <Button
                       variant="outlined"
                       size="large"
-                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${whatsappText}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      type="submit"
+                      value="whatsapp"
+                      disabled={status === 'loading'}
                       sx={{ borderColor: '#25D366', color: '#25D366', '&:hover': { borderColor: '#1da851', color: '#1da851' } }}
                     >
                       WhatsApp

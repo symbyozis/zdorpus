@@ -9,7 +9,7 @@ import {
   Grid,
   Typography,
 } from "@mui/material";
-import {path} from "@/data/site";
+import { clinic, path } from "@/data/site";
 import {
   Instagram,
   Telegram,
@@ -45,7 +45,7 @@ const contacts = [
   {
     icon: <PlaceOutlined fontSize="inherit" />,
     link: appConfig.contacts.google_map_link,
-    text: appConfig.contacts.address,
+    text: clinic.city + ", " + clinic.address,
   },
 ];
 
@@ -195,25 +195,9 @@ export const Footer: React.FC = () => {
               </Grid>
               <Grid size={{ md: 4 }}>
                 <h4 className="text-[1.1rem] font-semibold leading-[31px] mb-5 relative text-[#707070] after:content-[''] after:clear-both after:table after:h-[2px] after:w-[40px] after:bg-[var(--primary-color)] after:mt-[10px] after:mb-[25px] after:block">
-                  Рассылка
+                  Часы работы
                 </h4>
-                <Typography sx={{ fontSize: 14, fontWeight: 500, mb: 2 }}>
-                  Получайте наши предложения и новости на свой почтовый ящик
-                </Typography>
-                <form>
-                  <div className="relative flex flex-wrap items-stretch w-full">
-                    <input
-                      type="email"
-                      className="block h-[calc(1.5em+0.75rem+2px)] px-3 py-[0.375rem] relative flex-1 w-[1%] mb-0 text-base font-normal leading-[1.5] text-[#495057] bg-transparent border border-[var(--primary-color)] rounded-l-[50px] transition-all duration-150 ease-in-out placeholder:text-black placeholder:text-sm placeholder:font-light placeholder:italic placeholder:pl-[14px]"
-                      placeholder="Введите email"
-                    />
-                    <div className="-ml-5 flex z-[3]">
-                      <div className="flex items-center mb-0 leading-[1.5] text-[#495057] text-center whitespace-nowrap bg-[var(--primary-color)] border-none rounded-[50px] text-sm px-[45px] font-medium cursor-pointer">
-                        <input type="submit" value="Подписаться" className="text-white border-none bg-transparent cursor-pointer" />
-                      </div>
-                    </div>
-                  </div>
-                </form>
+                {clinic.hours.map(hours => <Typography key={hours}>{hours}</Typography>)}
               </Grid>
             </Grid>
           </Box>

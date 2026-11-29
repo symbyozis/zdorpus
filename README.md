@@ -19,4 +19,6 @@
 
 В Settings → Pages выберите GitHub Actions. После переноса изменений в main workflow pages.yml соберёт и опубликует сайт. Он получает адрес и префикс пути прямо из настроек Pages. Для проверки своего домена локально задайте PAGES_URL, например PAGES_URL=https://example.org/ npm run build.
 
-Статический сайт открывает переписку с администратором в WhatsApp. Пациент сам отправляет сообщение. Прежний серверный API отправки заявок в Telegram в этой версии заменён ссылками на WhatsApp и телефон.
+Блок новостей загружает последние публикации @zdorplus. Формы записи, обратной связи и вызова врача отправляют заявки через серверный Telegram Bot API. Для локального запуска укажите TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID в .env.local.
+
+GitHub Pages обслуживает только статические файлы. Для публикации разместите функции api/contact.mjs и api/news.mjs на Node.js-хостинге с поддержкой функций Vercel. Задайте на сервере TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID и SITE_ORIGIN (публичный origin сайта без пути). В переменной репозитория PUBLIC_CLINIC_API_URL укажите HTTPS-адрес сервера с суффиксом /api и пересоберите сайт.

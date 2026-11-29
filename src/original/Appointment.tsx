@@ -1,5 +1,6 @@
+import { sendRequest } from '@/shared/lib/clinicApi';
 import { themed } from './theme';
-import { path, chat } from '@/data/site';
+import { path } from '@/data/site';
 import { useState } from 'react';
 import PhoneMaskInput from '@/shared/ui/components/PhoneMaskInput';
 import { SPECIALISTS } from '@/shared/config/specialists';
@@ -28,8 +29,19 @@ function Appointment() {
 
     setStatus('loading')
 
-    window.location.assign(chat([`Запись на приём: ${doctor}`, name, phone, appointmentDate, birthDate, email].filter(Boolean).join("\n")));
-    setStatus("idle");
+    try {
+      await sendRequest([`Запись на приём: ${doctor}`, `Имя: ${name}`, `Телефон: ${phone}`, `Дата приёма: ${appointmentDate}`, `Дата рождения: ${birthDate}`, email].filter(Boolean).join("\n"));
+      setName('');
+      setDoctor('');
+      setAppointmentDate('');
+      setBirthDate('');
+      setPhone('');
+      setEmail('');
+      setStatus('success');
+    } catch {
+      setErrorText('Не удалось отправить заявку. Попробуйте ещё раз или позвоните в клинику.');
+      setStatus('error');
+    }
   }
 
 return (
@@ -121,7 +133,7 @@ return (
                   startIcon={status === 'loading' ? <CircularProgress size={18} color="inherit" /> : null}
                   sx={{ width: { xs: '100%', md: 'auto' } }}
                 >
-                  {status === 'loading' ? 'Отправка...' : 'Продолжить в WhatsApp'}
+                  {status === 'loading' ? 'Отправка...' : 'Отправить'}
                 </Button>
               </Grid>
             </Grid>

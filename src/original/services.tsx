@@ -3,34 +3,6 @@ import {path,chat,clinic} from '@/data/site';
 import { PageLayout } from "@/shared/ui";
 import { Box, Container, Grid, Typography } from "@mui/material";
 
-const services = [
-  {
-    title: 'Терапия',
-    description: 'Приём терапевта — первичная консультация, диагностика, лечение острых и хронических заболеваний, профилактические осмотры, направления к узким специалистам.',
-    icon: path('images/icon-02.png'),
-  },
-  {
-    title: 'Гинекология',
-    description: 'Консультация гинеколога, плановые и внеплановые осмотры, УЗИ органов малого таза, наблюдение беременности, назначение лечения.',
-    icon: path('images/icon-01.png'),
-  },
-  {
-    title: 'Урология',
-    description: 'Диагностика и лечение урологических заболеваний у взрослых. Первичный и повторный приём, расшифровка анализов, составление плана лечения.',
-    icon: path('images/icon-03.png'),
-  },
-  {
-    title: 'Лабораторная диагностика',
-    description: 'Общий анализ крови, мочи, биохимия и другие исследования. Результаты — в кратчайшие сроки непосредственно в клинике.',
-    icon: path('images/icon-04.png'),
-  },
-  {
-    title: 'УЗИ-диагностика',
-    description: 'Ультразвуковое исследование органов брюшной полости, малого таза и других зон. Современное оборудование, квалифицированный специалист.',
-    icon: path('images/icon-04.png'),
-  },
-]
-
 const ServicesPage = () => {
   return (
     <>
@@ -46,8 +18,8 @@ const ServicesPage = () => {
             <a href="tel:+79287997399">+7 928 799-73-99</a>
           </Typography>
           <Grid container spacing={3}>
-            {services.map(service => (
-              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={service.title}>
+            {clinic.services.map(service => (
+              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={service.name}>
                 <Box sx={{
                   p: 4,
                   height: '100%',
@@ -59,15 +31,15 @@ const ServicesPage = () => {
                 }}>
                   <Box
                     component="img"
-                    src={service.icon}
-                    alt={service.title}
+                    src={path('images/' + service.icon)}
+                    alt={service.name}
                     sx={{ width: 48, height: 48, objectFit: 'contain' }}
                   />
                   <Typography variant="h6" sx={{ fontWeight: 600 }}>
-                    {service.title.includes('УЗИ') ? <a href={path('uzi/')}>{service.title}</a> : service.title}
+                    {service.page ? <a href={path(service.page)}>{service.name}</a> : service.name}
                   </Typography>
                   <Typography sx={{ color: '#585858', fontSize: 14 }}>
-                    {service.description}
+                    {service.text}
                   </Typography>
                 </Box>
               </Grid>
