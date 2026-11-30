@@ -21,7 +21,7 @@ const DoctorsPage = () => {
             rowGap: { xs: 5, md: 0 },
           }}>
             {clinic.doctors.map(doctor => (
-              <Box key={doctor.id} component="article" sx={{
+              <Box key={doctor.id} id={`doctor-${doctor.id}`} component="article" sx={{
                 display: { xs: 'flex', md: 'grid' },
                 flexDirection: 'column',
                 gridTemplateRows: { md: 'subgrid' },

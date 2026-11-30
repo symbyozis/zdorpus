@@ -30,7 +30,11 @@ function UltrasoundPage() {
             {clinic.ultrasound.map(study => (
               <Grid key={study.name} size={{ xs: 12, sm: 6, md: 4 }}>
                 <Box sx={{ ...card, display: 'flex', flexDirection: 'column', gap: 1.5 }}>
-                  <Typography component="dt" variant="h6">{study.name}</Typography>
+                  <Typography component="dt" variant="h6">
+                    {study.name === 'УЗИ сердца (ЭхоКГ)' ? (
+                      <a href={path('uzi/serdtsa/')} style={{ color: 'var(--heading-color)', textDecoration: 'underline' }}>{study.name}</a>
+                    ) : study.name}
+                  </Typography>
                   <Typography component="dd" sx={{ mt: 'auto', color: '#585858', fontSize: 14 }}>
                     {study.price == null ? 'Стоимость по запросу' : study.price + ' ₽'}
                   </Typography>

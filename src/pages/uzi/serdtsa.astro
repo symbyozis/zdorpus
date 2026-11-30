@@ -1,0 +1,28 @@
+---
+import ClinicService from '../../layouts/ClinicService.astro';
+import { clinic, path } from '../../data/site';
+
+const study = clinic.ultrasound.find(({ name }) => name === 'УЗИ сердца (ЭхоКГ)');
+const doctors = clinic.doctors.filter(({ id }) => id === 'uzi' || id === 'galaeva');
+---
+<ClinicService
+  title="УЗИ сердца (ЭхоКГ) в Назрани"
+  description="Эхокардиография в клинике «Здоровье+» в Назрани. Врачи УЗИ сердца, стоимость, адрес клиники и запись по телефону."
+  parent={{ label: 'УЗИ', slug: 'uzi/' }}
+  phoneLabel="Записаться на ЭхоКГ"
+>
+  <p>В клинике «Здоровье+» в Назрани проводят УЗИ сердца, или эхокардиографию (ЭхоКГ). Исследование позволяет оценить строение и работу сердца, в том числе его клапанов.</p>
+  <section>
+    <h2>Кто проводит УЗИ сердца</h2>
+    <ul>
+      {doctors.map(({ id, name, role }) => (
+        <li><a href={path('doctors/#doctor-' + id)}>{name}</a> — {role.toLowerCase()}.</li>
+      ))}
+    </ul>
+    <p><a href={path('uzi/')}>Врачи и другие виды УЗИ в клинике</a></p>
+  </section>
+  <section>
+    <h2>Стоимость и запись</h2>
+    <p>{study?.price == null ? 'Стоимость ЭхоКГ уточняйте по телефону.' : `Стоимость ЭхоКГ — ${study.price} ₽.`} Администратор подскажет ближайшее время приёма и ответит на вопросы о подготовке.</p>
+  </section>
+</ClinicService>

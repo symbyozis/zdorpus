@@ -1,0 +1,55 @@
+---
+import Layout from './Layout.astro';
+import { clinic, path, tel } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  parent: { label: string; slug: string };
+  phoneLabel: string;
+}
+
+const { title, description, parent, phoneLabel } = Astro.props;
+---
+<Layout {title} {description}>
+  <div class="service-heading">
+    <div class="service-container">
+      <nav aria-label="Навигация по разделу">
+        <a href={path()}>Главная</a> / <a href={path(parent.slug)}>{parent.label}</a>
+      </nav>
+      <h1>{title}</h1>
+    </div>
+  </div>
+  <div class="service-container service-content">
+    <slot />
+    <section class="visit">
+      <h2>Адрес клиники</h2>
+      <p>Республика Ингушетия, г. {clinic.city}, {clinic.address}. {clinic.landmark}.</p>
+      <div class="visit-links">
+        <a class="phone" href={tel}>{phoneLabel} · {clinic.phone}</a>
+        <a href={path('contacts/')}>Часы работы и карта</a>
+      </div>
+    </section>
+  </div>
+</Layout>
+
+<style>
+  .service-container { max-width: 76rem; margin: 0 auto; padding-inline: 1rem; }
+  .service-heading { padding-block: clamp(2rem, 6vw, 5rem); background: linear-gradient(90deg, #f5fafd, #c8e4e8); }
+  nav { font-size: .875rem; margin-bottom: .75rem; }
+  h1, h2, .service-content :global(h2) {
+    color: var(--heading-color);
+    font-family: var(--heading-font);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  h1 { font-size: clamp(1.9rem, 5vw, 3.25rem); }
+  h2, .service-content :global(h2) { font-size: clamp(1.35rem, 3vw, 1.8rem); margin-bottom: .6rem; }
+  .service-content { padding-block: clamp(2rem, 5vw, 4rem); display: grid; gap: 1.75rem; }
+  .service-content :global(p) { max-width: 70ch; line-height: 1.65; }
+  .service-content :global(ul) { list-style: disc; padding-inline-start: 1.3rem; margin-bottom: .65rem; }
+  a, .service-content :global(a) { color: var(--heading-color); text-decoration: underline; text-underline-offset: .18em; }
+  .visit { border: 1px solid #c8e4e8; border-radius: var(--border-radius); padding: clamp(1rem, 4vw, 2rem); }
+  .visit-links { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; margin-top: 1rem; }
+  .visit-links .phone { color: white; background: #09657b; border-radius: .75rem; padding: .7rem 1rem; text-decoration: none; }
+</style>
