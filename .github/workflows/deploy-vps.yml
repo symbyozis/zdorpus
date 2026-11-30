@@ -1,0 +1,43 @@
+name: Deploy clinic to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-vps
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          PAGES_URL: https://zdorplus.ru/
+      - name: Upload site
+        env:
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+        run: |
+          umask 077
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$VPS_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          rsync -az --delay-updates --timeout=60 \
+            -e 'ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15' \
+            dist/ zdorplus-deploy@185.159.128.254:/var/www/zdorplus/
+      - name: Check home page
+        run: |
+          curl -fsS --max-time 20 https://zdorplus.ru/ -o "$RUNNER_TEMP/deployed-index.html"
+          cmp dist/index.html "$RUNNER_TEMP/deployed-index.html"
